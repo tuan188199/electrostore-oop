@@ -1,0 +1,19 @@
+# Build & IDE
+spring_boot/target/
+**/target/
+.vscode/
+.idea/
+*.iml
+
+# Logs
+logs/
+spring_boot/logs/
+*.log
+*.log.*
+
+# Office temporary lock files
+~$*
+
+# Nested backup duplicate & internal tooling
+Tran Anh Tuan - TTCS/
+.github/modernize/

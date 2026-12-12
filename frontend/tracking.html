@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tra cứu đơn hàng - ElectroStore</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tracking.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <h1>ElectroStore</h1>
+          <nav>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="cart.html">Giỏ hàng</a></li>
+              <li>
+                <a href="tracking.html" class="active">Tra cứu đơn hàng</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <div class="container">
+        <div class="tracking-container">
+          <!-- Search Section -->
+          <div class="search-section">
+            <div class="search-header">
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <h2>Tra cứu đơn hàng</h2>
+              <p>Nhập email hoặc số điện thoại để tìm kiếm đơn hàng của bạn</p>
+            </div>
+
+            <div class="search-form">
+              <div class="search-tabs">
+                <button class="tab-btn active" data-tab="email">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  Tìm theo Email
+                </button>
+                <button class="tab-btn" data-tab="phone">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                  Tìm theo SĐT
+                </button>
+              </div>
+
+              <div class="search-input-wrapper">
+                <div class="search-input-group" id="email-search">
+                  <svg
+                    class="input-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <input
+                    type="email"
+                    id="search-email"
+                    placeholder="Nhập địa chỉ email của bạn"
+                  />
+                  <button class="search-btn" onclick="searchByEmail()">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Tìm kiếm
+                  </button>
+                </div>
+
+                <div
+                  class="search-input-group"
+                  id="phone-search"
+                  style="display: none"
+                >
+                  <svg
+                    class="input-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                  <input
+                    type="tel"
+                    id="search-phone"
+                    placeholder="Nhập số điện thoại của bạn"
+                  />
+                  <button class="search-btn" onclick="searchByPhone()">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Tìm kiếm
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="loading-state" class="loading-state" style="display: none">
+            <div class="spinner"></div>
+            <p>Đang tìm kiếm đơn hàng...</p>
+          </div>
+
+          <!-- No Results -->
+          <div id="no-results" class="no-results" style="display: none">
+            <svg
+              width="80"
+              height="80"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+              <line x1="11" y1="8" x2="11" y2="12"></line>
+              <line x1="11" y1="16" x2="11.01" y2="16"></line>
+            </svg>
+            <h3>Không tìm thấy đơn hàng</h3>
+            <p>Không có đơn hàng nào khớp với thông tin bạn cung cấp.</p>
+            <p class="small-text">
+              Vui lòng kiểm tra lại email hoặc số điện thoại và thử lại.
+            </p>
+          </div>
+
+          <!-- Results Section -->
+          <div
+            id="results-section"
+            class="results-section"
+            style="display: none"
+          >
+            <div class="results-header">
+              <h3>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  ></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                Kết quả tìm kiếm
+              </h3>
+              <span class="order-count" id="order-count">0 đơn hàng</span>
+            </div>
+
+            <div id="orders-list" class="orders-list">
+              <!-- Orders will be displayed here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2024 ElectroStore - Cửa hàng linh kiện điện tử uy tín</p>
+      </div>
+    </footer>
+
+    <!-- Order Detail Modal -->
+    <div id="order-detail-modal" class="modal">
+      <div class="modal-content order-modal">
+        <div class="modal-header">
+          <h2>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              ></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            Chi tiết đơn hàng
+          </h2>
+          <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+        </div>
+        <div
+          style="flex-direction: column"
+          class="modal-body"
+          id="order-detail-content"
+        >
+          <!-- Order details will be displayed here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="js/tracking.js"></script>
+  </body>
+</html>
